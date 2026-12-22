@@ -1,12 +1,13 @@
 # auto_tables_scraper
 
 A small Streamlit app that takes a URL, finds the HTML tables on the page, and
-shows each one with a button to download it as a CSV. It is for anyone who
-needs a table off a web page without opening the page source.
+shows each table that has a usable header row, with a link that downloads it as
+a CSV. It is for anyone who needs a table off a web page without opening the
+page source.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10, the version the app and its tests were run on
 - A network connection, since the app fetches the page you give it
 
 ## Setup
@@ -24,14 +25,17 @@ paste a URL, and press **Scrape Tables**.
 1. Enter the page URL in the text box. The default is the Wikipedia article on
    tables.
 2. Press **Scrape Tables**.
-3. Each table on the page is listed in order, with a download link that saves
-   it as a CSV file.
+3. Each table with a usable header is listed in order, with a download link
+   that saves it as a CSV file. A table whose first row has no non-empty cell
+   is listed without a download link.
 
-The first row of each table is used as the header. Empty header cells are
-dropped, and rows whose cell count does not match the header are skipped,
-because they cannot be lined up with the columns. Rows are padded to the widest
-row in the table before that check, so a single row with an extra cell can make
-the rest of that table come out empty; check the CSV before relying on it.
+The first row of each table is used as the header, and empty header cells are
+dropped. Short rows are padded with empty cells rather than skipped; a row whose
+cell count still does not match the header is skipped, because it cannot be
+lined up with the columns. Because every row is padded to the widest row in the
+table first, a single row with an extra cell can make the rest of that table
+come out empty. That behaviour is deliberate and covered by a test, so check the
+CSV before relying on it.
 
 ## Limits
 
@@ -48,7 +52,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
 ```
 
-CI runs the same command on Python 3.10 for every push and pull request.
+CI runs the same command on Python 3.10 for pushes to `main` and for pull requests.
 
 ## Layout
 

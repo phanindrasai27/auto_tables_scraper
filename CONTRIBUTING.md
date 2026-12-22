@@ -1,7 +1,8 @@
 # Contributing
 
-This is a small Streamlit app that scrapes HTML tables and offers each one as
-a CSV download. Bug reports and small, focused pull requests are welcome.
+This is a small Streamlit app that scrapes HTML tables and offers each table
+with a usable header as a CSV download. Bug reports and small, focused pull
+requests are welcome.
 
 ## Getting set up
 

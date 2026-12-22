@@ -8,8 +8,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
-- Tests for the HTML table parser and the page fetch, run by CI on every push
-  and pull request.
+- Tests for the HTML table parser and the page fetch, run by CI on pushes to
+  `main` and on pull requests.
 - Contributor guide, issue template, pull request template and this changelog.
 - Weekly dependency update pull requests for pip and GitHub Actions.
 
