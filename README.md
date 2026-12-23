@@ -35,7 +35,9 @@ cell count still does not match the header is skipped, because it cannot be
 lined up with the columns. Because every row is padded to the widest row in the
 table first, a single row with an extra cell can make the rest of that table
 come out empty. That behaviour is deliberate and covered by a test, so check the
-CSV before relying on it.
+CSV before relying on it. A blank header cell empties a table the same way: the
+column it names is dropped, so no row matches the header any more, and a blank
+top-left cell is common on real pages.
 
 ## Limits
 
