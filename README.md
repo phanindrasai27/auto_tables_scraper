@@ -7,7 +7,7 @@ page source.
 
 ## Requirements
 
-- Python 3.10, the version the app and its tests were run on
+- Python 3.11, the version the app and its tests were run on, because streamlit 1.68 needs 3.11 or newer
 - A network connection, since the app fetches the page you give it
 
 ## Setup
@@ -54,7 +54,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
 ```
 
-CI runs the same command on Python 3.10 for pushes to `main` and for pull requests.
+CI runs the same command on Python 3.11 for pushes to `main` and for pull requests.
 
 ## Layout
 
